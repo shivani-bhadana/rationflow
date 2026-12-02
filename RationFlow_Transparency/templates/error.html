@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block heading %}{{code}} · Request unavailable{% endblock %}{% block content %}<section class="panel"><h2>{{code}}</h2><p>{{message}}</p><a class="btn" href="{{url_for('dashboard')}}">Back to dashboard</a></section>{% endblock %}

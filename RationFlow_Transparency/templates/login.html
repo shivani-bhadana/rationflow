@@ -1,0 +1,14 @@
+{% extends 'base.html' %}{% block public %}
+<div class="login-shell">
+ <section class="login-visual">
+  <div class="login-brand"><span class="brand-mark">R</span> ration<span>flow</span></div>
+  <div class="visual-copy"><div class="eyebrow light">PUBLIC DISTRIBUTION MANAGEMENT</div><h1>Trust is built<br>into every <em>record.</em></h1><p>One connected workspace for household registration, stock operations and accountable ration distribution.</p>
+  <div class="feature-stack"><div><b>01</b><span><strong>Verified households</strong><small>Unique ration-card registration</small></span></div><div><b>02</b><span><strong>Traceable distribution</strong><small>Recorded transactions and stock movement</small></span></div><div><b>03</b><span><strong>Audit visibility</strong><small>Hash-linked activity history</small></span></div></div></div>
+  <div class="visual-foot">ACCOUNTABILITY · TRANSPARENCY · SERVICE</div>
+ </section>
+ <section class="login-side"><div class="login-card"><div class="login-icon">↗</div><div class="eyebrow">YOUR WORKSPACE</div><h2>Welcome back</h2><p class="login-intro">Sign in with your RationFlow account to continue.</p>
+ {% with msgs=get_flashed_messages(with_categories=true) %}{% for cat,msg in msgs %}<div class="flash {{ cat }}">{{ msg }}</div>{% endfor %}{% endwith %}
+ <form method="post"><label>USERNAME</label><input name="username" required autocomplete="username" placeholder="Enter your username"><label>PASSWORD</label><input name="password" type="password" required autocomplete="current-password" placeholder="Enter your password"><button class="btn login-submit">Sign in to dashboard <span>→</span></button></form>
+ <div class="demo-box"><b>Demo access</b><div><span>Administrator</span><code>admin / Admin@12345</code></div><div><span>Operator</span><code>operator / Operator@12345</code></div><div><span>Auditor</span><code>auditor / Auditor@12345</code></div></div>
+ <small class="login-note">Demo credentials are for local testing only. Change them before deployment.</small></div><div class="login-copyright">© RationFlow · Public Distribution Workspace</div></section>
+</div>{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}{% block heading %}Dashboard{% endblock %}{% block content %}
+<div class="welcome-row"><div><div class="eyebrow">OVERVIEW</div><h2>Good day, {{ username }} <span>✦</span></h2><p>Here is the latest snapshot of your ration distribution workspace.</p></div><a class="btn" href="{{ url_for('distribution') }}">＋ New distribution</a></div>
+<div class="stats">
+ {% for label,val,tag,ico in [('Active beneficiaries',stats[0],'REGISTERED HOUSEHOLDS','♧'),('Confirmed distributions',stats[1],'RECORDED TRANSACTIONS','⇄'),('Stock commodities',stats[2],'TRACKED COMMODITIES','▤'),('Low stock alerts',stats[3],'NEEDS ATTENTION','!')] %}
+ <article class="stat-card"><div class="stat-top"><span>{{ tag }}</span><i>{{ ico }}</i></div><strong>{{ val }}</strong><small>{{ label }}</small></article>
+ {% endfor %}
+</div>
+<div class="dashboard-grid">
+ <section class="panel activity-panel"><div class="panel-heading"><div><div class="eyebrow">LATEST ACTIVITY</div><h2>Recent distributions</h2></div><a href="{{ url_for('records') }}">View transaction ledger →</a></div>
+ <div class="scroll"><table><thead><tr><th>HOUSEHOLD</th><th>COMMODITY</th><th>QUANTITY</th><th>PERIOD</th></tr></thead><tbody>{% for r in recent %}<tr><td><b>{{ r.full_name }}</b><small>{{ r.card_no }}</small></td><td>{{ r.commodity }}</td><td><b>{{ r.quantity }} {{ r.unit }}</b></td><td>{{ r.distribution_month }}</td></tr>{% else %}<tr><td colspan="4">No transactions have been recorded yet.</td></tr>{% endfor %}</tbody></table></div></section>
+ <section class="panel stock-panel"><div class="panel-heading"><div><div class="eyebrow">INVENTORY</div><h2>Stock levels</h2></div><a href="{{ url_for('stock_page') }}">Manage →</a></div>
+ {% for s in stocks %}<div class="stock-item"><div class="stock-line"><b>{{ s.commodity }}</b><span>{{ s.quantity }} {{ s.unit }}</span></div><div class="bar"><i style="width:{{ [100,(s.quantity/(s.low_threshold*3 if s.low_threshold else 1)*100)]|min }}%"></i></div><small class="{{ 'warning' if s.quantity<=s.low_threshold else '' }}">{{ 'Low stock — restock required' if s.quantity<=s.low_threshold else 'Stock available' }}</small></div>{% else %}<p class="muted">No stock items available.</p>{% endfor %}
+ </section>
+</div>
+<div class="integrity-banner"><div class="integrity-symbol">✓</div><div><b>Transaction integrity is enabled</b><p>Confirmed distributions are protected from editing and deletion through application accounts. Audit events are hash-linked to help detect changes.</p></div><a href="{{ url_for('audit_page') }}">Review audit trail →</a></div>
+{% endblock %}
